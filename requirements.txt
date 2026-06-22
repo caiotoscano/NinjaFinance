@@ -1,0 +1,7 @@
+Flask
+PyMySQL
+pymongo
+python-dotenv
+PyJWT
+bcrypt
+reportlab

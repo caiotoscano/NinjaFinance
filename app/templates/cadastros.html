@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastros - NinjaFinance</title>
+
+    <link rel="stylesheet" href="/static/css/cadastros.css">
+</head>
+<body>
+
+    <nav class="menu">
+        <a href="/dashboard-page">Dashboard</a>
+        <a href="/transacoes-page">Transações</a>
+        <a href="/cadastros-page">Cadastros</a>
+        <button id="btnRelatorioPdf">Relatório PDF</button>
+        <button id="btnLogsXml">Logs XML</button>
+        <button id="btnSair">Sair</button>
+    </nav>
+
+    <h1>Cadastros</h1>
+
+    <main class="cadastros-container">
+        <section class="cadastro-card">
+            <h2>Cadastro de contas</h2>
+
+            <form id="formConta" class="form-cadastro">
+                <div class="campo-form campo-form-largo">
+                    <label for="nomeConta">Nome da conta</label>
+                    <input type="text" id="nomeConta" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="tipoConta">Tipo da conta</label>
+                    <select id="tipoConta" required>
+                        <option value="Corrente">Corrente</option>
+                        <option value="Poupanca">Poupança</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                        <option value="Investimento">Investimento</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="campo-form">
+                    <label for="saldoInicial">Saldo inicial</label>
+                    <input type="number" id="saldoInicial" value="0" step="0.01" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="moeda">Moeda</label>
+                    <input type="text" id="moeda" value="BRL" maxlength="10" required>
+                </div>
+
+                <div class="acoes-form campo-form-largo">
+                    <button type="submit">Cadastrar conta</button>
+                </div>
+            </form>
+
+            <p id="mensagemConta" class="mensagem" aria-live="polite"></p>
+
+            <div class="tabela-wrapper">
+                <table id="tabelaContas">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Saldo</th>
+                            <th>Moeda</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cadastro-card">
+            <h2>Cadastro de categorias</h2>
+
+            <form id="formCategoria" class="form-cadastro">
+                <div class="campo-form campo-form-largo">
+                    <label for="nomeCategoria">Nome da categoria</label>
+                    <input type="text" id="nomeCategoria" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="tipoCategoria">Tipo</label>
+                    <select id="tipoCategoria" required>
+                        <option value="receita">Receita</option>
+                        <option value="despesa">Despesa</option>
+                    </select>
+                </div>
+
+                <div class="campo-form">
+                    <label for="corCategoria">Cor</label>
+                    <input type="color" id="corCategoria" value="#111827">
+                </div>
+
+                <div class="campo-form campo-form-largo">
+                    <label for="iconeCategoria">Ícone</label>
+                    <input type="text" id="iconeCategoria" placeholder="Ex.: casa, carro, lazer">
+                </div>
+
+                <div class="acoes-form campo-form-largo">
+                    <button type="submit">Cadastrar categoria</button>
+                </div>
+            </form>
+
+            <p id="mensagemCategoria" class="mensagem" aria-live="polite"></p>
+
+            <div class="tabela-wrapper">
+                <table id="tabelaCategorias">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Cor</th>
+                            <th>Ícone</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cadastro-card dados-card">
+            <h2>Importação e exportação JSON</h2>
+
+            <div class="dados-grid">
+                <div class="painel-dados">
+                    <h3>Exportar dados</h3>
+
+                    <div class="campo-form">
+                        <label for="tabelaExportacao">Tabela</label>
+                        <select id="tabelaExportacao">
+                            <option value="usuarios">Usuários</option>
+                            <option value="contas">Contas</option>
+                            <option value="categorias">Categorias</option>
+                            <option value="transacoes">Transações</option>
+                            <option value="anexos_transacao">Anexos</option>
+                            <option value="metas_financeiras">Metas financeiras</option>
+                            <option value="cartoes_credito">Cartões de crédito</option>
+                            <option value="faturas_cartao">Faturas</option>
+                            <option value="parcelas_transacao">Parcelas</option>
+                            <option value="orcamentos_mensais">Orçamentos mensais</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="btnExportarJson">Exportar JSON</button>
+                </div>
+
+                <form id="formImportarJson" class="painel-dados">
+                    <h3>Importar dados</h3>
+
+                    <div class="campo-form">
+                        <label for="tabelaImportacao">Tabela</label>
+                        <select id="tabelaImportacao">
+                            <option value="contas">Contas</option>
+                            <option value="categorias">Categorias</option>
+                            <option value="transacoes">Transações</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="arquivoJson">Arquivo JSON</label>
+                        <input type="file" id="arquivoJson" accept="application/json,.json" required>
+                    </div>
+
+                    <button type="submit">Importar JSON</button>
+                    <p id="mensagemImportacao" class="mensagem" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/cadastros.js"></script>
+</body>
+</html>

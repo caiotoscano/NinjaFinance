@@ -1,0 +1,115 @@
+body {
+    font-family: Arial, sans-serif; /* Fonte padrão */
+    background: #f4f6f8; /* Fundo claro */
+    margin: 0; /* Remove margem */
+    padding: 20px; /* Espaçamento interno */
+}
+
+.menu {
+    display: flex; /* Links lado a lado */
+    flex-wrap: wrap;
+    gap: 10px; /* Espaço entre itens */
+    align-items: center; /* Alinha verticalmente */
+    background: white; /* Fundo branco */
+    padding: 15px; /* Espaçamento interno */
+    border-radius: 10px; /* Bordas arredondadas */
+    margin-bottom: 20px; /* Espaço abaixo do menu */
+}
+
+.menu a,
+.menu button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 10px 14px;
+    margin: 0;
+    background: #111827;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none; /* Remove sublinhado */
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold; /* Negrito */
+    line-height: 1;
+    cursor: pointer;
+}
+
+.menu button {
+    width: auto; /* Não ocupa largura total */
+}
+
+.menu a:hover,
+.menu button:hover {
+    background: #374151;
+}
+
+.cards-container {
+    display: grid; /* Layout em grade */
+    grid-template-columns: repeat(4, 1fr); /* 4 colunas */
+    gap: 20px; /* Espaço entre cards */
+}
+
+.card {
+    background: white; /* Fundo branco */
+    padding: 20px; /* Espaçamento interno */
+    border-radius: 12px; /* Bordas arredondadas */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* Sombra leve */
+}
+
+.card h3 {
+    color: #6b7280; /* Cinza */
+    margin-bottom: 10px; /* Espaço abaixo */
+}
+
+.card p {
+    font-size: 24px; /* Texto grande */
+    font-weight: bold; /* Negrito */
+    color: #111827; /* Texto escuro */
+}
+
+.graficos-container {
+    display: grid; /* Layout em grade */
+    grid-template-columns: 1fr 1fr; /* 2 colunas */
+    gap: 20px; /* Espaço entre gráficos */
+    margin-top: 30px; /* Espaço acima */
+}
+
+.grafico-card {
+    background: white; /* Fundo branco */
+    padding: 20px; /* Espaçamento interno */
+    border-radius: 12px; /* Bordas arredondadas */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* Sombra */
+    min-height: 390px; /* Mantém os cards alinhados */
+    display: flex;
+    flex-direction: column;
+}
+
+.grafico-card h3 {
+    margin-top: 0;
+}
+
+.grafico-wrapper {
+    position: relative;
+    width: 100%;
+    flex: 1;
+}
+
+.grafico-wrapper-pizza {
+    width: min(100%, 290px); /* Limita o tamanho visual da pizza */
+    max-height: 290px;
+    margin: auto;
+}
+
+.grafico-wrapper-colunas {
+    min-height: 320px;
+}
+
+@media (max-width: 900px) {
+    .cards-container,
+    .graficos-container {
+        grid-template-columns: 1fr;
+    }
+}

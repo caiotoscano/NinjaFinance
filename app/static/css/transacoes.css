@@ -1,0 +1,181 @@
+body {
+    font-family: Arial, sans-serif; /* Fonte padrão */
+    background: #f4f6f8; /* Fundo claro */
+    margin: 0;
+    padding: 20px; /* Espaçamento */
+}
+
+.menu {
+    display: flex; /* Itens lado a lado */
+    flex-wrap: wrap;
+    gap: 10px; /* Espaço entre links */
+    align-items: center;
+    background: white; /* Fundo branco */
+    padding: 15px; /* Espaçamento interno */
+    border-radius: 10px; /* Bordas arredondadas */
+    margin-bottom: 20px; /* Espaço abaixo */
+}
+
+.menu a,
+.menu button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 10px 14px;
+    margin: 0;
+    background: #111827;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none; /* Remove sublinhado */
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold; /* Negrito */
+    line-height: 1;
+    cursor: pointer;
+}
+
+.menu a:hover,
+.menu button:hover {
+    background: #374151;
+}
+
+button {
+    padding: 10px 16px; /* Espaçamento interno */
+    background: #111827; /* Fundo escuro */
+    color: white; /* Texto branco */
+    border: none; /* Remove borda */
+    border-radius: 8px; /* Bordas arredondadas */
+    cursor: pointer; /* Cursor de clique */
+}
+
+.acoes-transacoes {
+    margin-bottom: 20px;
+}
+
+.form-transacao {
+    background: white;
+    padding: 24px;
+    margin-bottom: 28px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.form-transacao h3 {
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-form-largo {
+    grid-column: 1 / -1;
+}
+
+.campo-form label {
+    color: #374151;
+    font-weight: bold;
+}
+
+.campo-form input,
+.campo-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+
+.filtros-transacoes,
+.anexo-transacao {
+    background: white;
+    padding: 20px;
+    margin: 24px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.filtros-transacoes h2,
+.anexo-transacao h2 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.filtros-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.anexo-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.filtros-grid button,
+.anexo-grid button {
+    min-height: 42px;
+}
+
+.mensagem {
+    min-height: 20px;
+    margin: 14px 0 0;
+    font-weight: bold;
+}
+
+.mensagem-sucesso {
+    color: #047857;
+}
+
+.mensagem-erro {
+    color: #b91c1c;
+}
+
+table {
+    width: 100%; /* Ocupa largura total */
+    border-collapse: collapse; /* Remove espaços entre bordas */
+    background: white; /* Fundo branco */
+    border-radius: 10px; /* Bordas arredondadas */
+    overflow: hidden; /* Mantém borda arredondada */
+    margin-top: 24px; /* Separa botão/formulário da tabela */
+}
+
+th, td {
+    padding: 12px; /* Espaçamento interno */
+    border-bottom: 1px solid #e5e7eb; /* Linha inferior */
+    text-align: left; /* Alinha texto à esquerda */
+}
+
+th {
+    background: #111827; /* Cabeçalho escuro */
+    color: white; /* Texto branco */
+}
+
+@media (max-width: 700px) {
+    .form-grid,
+    .filtros-grid,
+    .anexo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-form-largo {
+        grid-column: auto;
+    }
+}

@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif; /* Define fonte padrão */
+    background: #f4f6f8; /* Cor de fundo clara */
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove espaçamento padrão */
+}
+
+.login-container {
+    width: 350px; /* Largura da caixa */
+    margin: 100px auto; /* Centraliza na tela */
+    padding: 30px; /* Espaçamento interno */
+    background: white; /* Fundo branco */
+    border-radius: 12px; /* Bordas arredondadas */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Sombra */
+}
+
+.login-container h1 {
+    text-align: center; /* Centraliza título */
+    color: #111827; /* Cor do texto */
+}
+
+.login-container p {
+    text-align: center; /* Centraliza subtítulo */
+    color: #6b7280; /* Cinza */
+}
+
+label {
+    display: block; /* Quebra linha */
+    margin-top: 15px; /* Espaçamento superior */
+    font-weight: bold; /* Texto em negrito */
+}
+
+input {
+    width: 100%; /* Ocupa largura total */
+    padding: 10px; /* Espaçamento interno */
+    margin-top: 5px; /* Espaço entre label e input */
+    border: 1px solid #d1d5db; /* Borda cinza */
+    border-radius: 8px; /* Bordas arredondadas */
+}
+
+button {
+    width: 100%; /* Botão ocupa largura total */
+    margin-top: 20px; /* Espaçamento superior */
+    padding: 12px; /* Espaçamento interno */
+    background: #111827; /* Fundo escuro */
+    color: white; /* Texto branco */
+    border: none; /* Remove borda */
+    border-radius: 8px; /* Bordas arredondadas */
+    cursor: pointer; /* Cursor de clique */
+}
+
+button:hover {
+    background: #374151; /* Muda cor ao passar mouse */
+}
+
+#mensagemErro {
+    color: red; /* Mensagem de erro em vermelho */
+    text-align: center; /* Centraliza erro */
+}

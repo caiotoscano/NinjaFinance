@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transações - NinjaFinance</title>
+
+    <link rel="stylesheet" href="/static/css/transacoes.css">
+</head>
+<body>
+
+    <nav class="menu">
+        <a href="/dashboard-page">Dashboard</a>
+        <a href="/transacoes-page">Transações</a>
+        <a href="/cadastros-page">Cadastros</a>
+        <button id="btnRelatorioPdf">Relatório PDF</button>
+        <button id="btnLogsXml">Logs XML</button>
+        <button id="btnSair">Sair</button>
+    </nav>
+
+    <h1>Transações</h1>
+
+    <div class="acoes-transacoes">
+        <button id="btnNovaTransacao">Nova Transação</button>
+    </div>
+
+    <div id="formTransacao" class="form-transacao" style="display: none;">
+        <h3>Nova Transação</h3>
+
+        <div class="form-grid">
+            <div class="campo-form">
+                <label for="selectConta">Conta</label>
+                <select id="selectConta" required>
+                    <option value="">Selecione uma conta</option>
+                </select>
+            </div>
+
+            <div class="campo-form">
+                <label for="selectCategoria">Categoria</label>
+                <select id="selectCategoria" required>
+                    <option value="">Selecione uma categoria</option>
+                </select>
+            </div>
+
+            <div class="campo-form campo-form-largo">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" placeholder="Descrição" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="tipo">Tipo</label>
+                <select id="tipo">
+                    <option value="Receita">Receita</option>
+                    <option value="Despesa">Despesa</option>
+                </select>
+            </div>
+
+            <div class="campo-form">
+                <label for="valor">Valor</label>
+                <input type="number" id="valor" placeholder="Valor" min="0.01" step="0.01" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="dataTransacao">Data</label>
+                <input type="date" id="dataTransacao" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="formaPagamento">Forma de pagamento</label>
+                <select id="formaPagamento">
+                    <option value="Pix">Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Debito">Débito</option>
+                    <option value="Credito">Crédito</option>
+                    <option value="Boleto">Boleto</option>
+                </select>
+            </div>
+        </div>
+
+        <button id="btnSalvarTransacao">Salvar</button>
+    </div>
+
+    <section class="filtros-transacoes">
+        <h2>Filtros</h2>
+
+        <div class="filtros-grid">
+            <div class="campo-form">
+                <label for="buscaDescricao">Buscar por descrição</label>
+                <input type="search" id="buscaDescricao" placeholder="Digite uma descrição">
+            </div>
+
+            <div class="campo-form">
+                <label for="filtroTipo">Tipo</label>
+                <select id="filtroTipo">
+                    <option value="">Todos</option>
+                    <option value="Receita">Receita</option>
+                    <option value="Despesa">Despesa</option>
+                </select>
+            </div>
+
+            <div class="campo-form">
+                <label for="filtroCategoria">Categoria</label>
+                <select id="filtroCategoria">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+
+            <button type="button" id="btnLimparFiltros">Limpar filtros</button>
+        </div>
+    </section>
+
+    <table id="tabelaTransacoes">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Tipo</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+    </table>
+
+    <section class="anexo-transacao">
+        <h2>Enviar anexo</h2>
+
+        <div class="anexo-grid">
+            <div class="campo-form">
+                <label for="idTransacaoAnexo">ID da transação</label>
+                <input type="number" id="idTransacaoAnexo" min="1" placeholder="Ex.: 10">
+            </div>
+
+            <div class="campo-form">
+                <label for="arquivoAnexo">Arquivo</label>
+                <input type="file" id="arquivoAnexo" accept=".png,.jpg,.jpeg,.pdf">
+            </div>
+
+            <button type="button" id="btnEnviarAnexo">Enviar anexo</button>
+        </div>
+
+        <p id="mensagemAnexo" class="mensagem" aria-live="polite"></p>
+    </section>
+
+    <script src="/static/js/transacoes.js"></script>
+
+</body>
+</html>

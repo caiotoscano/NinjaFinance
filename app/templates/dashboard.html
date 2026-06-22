@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NinjaFinance</title>
+
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+
+    <nav class="menu">
+        <a href="/dashboard-page">Dashboard</a>
+        <a href="/transacoes-page">Transações</a>
+        <a href="/cadastros-page">Cadastros</a>
+        <button id="btnRelatorioPdf">Relatório PDF</button>
+        <button id="btnLogsXml">Logs XML</button>
+        <button id="btnSair">Sair</button>
+    </nav>
+
+    <h1>NinjaFinance Dashboard</h1>
+
+    <div class="cards-container">
+
+        <div class="card">
+            <h3>Saldo Total</h3>
+            <p id="saldoTotal">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+            <h3>Receitas</h3>
+            <p id="totalReceitas">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+            <h3>Despesas</h3>
+            <p id="totalDespesas">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+            <h3>Transações</h3>
+            <p id="quantidadeTransacoes">0</p>
+        </div>
+
+    </div>
+
+    <div class="graficos-container">
+
+        <div class="grafico-card">
+            <h3>Gastos por categoria</h3>
+            <div class="grafico-wrapper grafico-wrapper-pizza">
+                <canvas id="graficoCategorias"></canvas>
+            </div>
+        </div>
+
+        <div class="grafico-card">
+            <h3>Receitas x Despesas</h3>
+            <div class="grafico-wrapper grafico-wrapper-colunas">
+                <canvas id="graficoMensal"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+
+</body>
+</html>
